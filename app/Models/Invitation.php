@@ -28,6 +28,11 @@ class Invitation extends Model
         // 'checked_in_by',
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at'
+    ];
+
     protected $casts = [
         'checked_in_at' => 'datetime:Y-m-d H:i:s',
         'checked_out_at' => 'datetime:Y-m-d H:i:s',
@@ -74,6 +79,12 @@ class Invitation extends Model
             $this->qr_expires_at &&
             $this->qr_expires_at->isFuture() &&
             in_array($this->status, ['approved', 'pending', 'checked_in']);
+    }
+
+    public function isQRNotExpired()
+    {
+        return $this->qr_code &&
+            $this->qr_expires_at->isFuture();
     }
 
     public function checkIn(User $user)

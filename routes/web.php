@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
+use App\Http\Middleware\EnsureUserIsSuperAdmin;
 
 Route::get('/', function () {
     return Inertia::render('welcome', [
@@ -38,5 +39,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::post('/register-walkin-guest', [SecurityController::class, "registerWalkIn"])->name('walk.reg');
 });
+
+Route::get('logs/guests', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])->middleware(EnsureUserIsSuperAdmin::class);
 
 require __DIR__ . '/settings.php';

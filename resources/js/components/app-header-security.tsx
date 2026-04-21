@@ -106,11 +106,11 @@ export function AppHeaderSecurity() {
 
 
     return (
-        <div className=''>
+        <div className='bg-slate-900'>
             <div className="border-b border-sidebar-border/80">
                 <div className="mx-auto flex h-16 items-center px-4 md:max-w-7xl">
                     {/* Mobile Menu */}
-                    <div className="lg:hidden">
+                    <div className="lg:hidden text-white">
                         <Sheet>
                             <SheetTrigger asChild>
                                 <Button
@@ -181,13 +181,13 @@ export function AppHeaderSecurity() {
                                                     page.url,
                                                     item.href,
                                                 ) && activeItemStyles,
-                                                'h-9 cursor-pointer px-3',
+                                                'h-9 cursor-pointer px-3 text-white bg-grey-300',
                                             )}
                                         >
                                             {item.icon && (
                                                 <Icon
                                                     iconNode={item.icon}
-                                                    className="mr-2 h-4 w-4"
+                                                    className="mr-2 h-4 w-4 text-white"
                                                 />
                                             )}
                                             {item.title}

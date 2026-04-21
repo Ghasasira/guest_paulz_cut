@@ -1,0 +1,107 @@
+{
+    "info": {
+        "_postman_id": "guest-mgt-api-collection-2026",
+        "name": "Guest Mgt API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": "Workxo Dashboard, Calendar, Guest and Invitation Management APIs"
+    },
+    "variable": [
+        { "key": "base_url", "value": "http://localhost:8000/api" },
+        { "key": "userId", "value": "1" },
+        { "key": "invitationId", "value": "1" },
+        { "key": "search", "value": "john" }
+    ],
+    "item": [
+        {
+            "name": "Dashboard & Calendar",
+            "item": [
+                {
+                    "name": "Workxo Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/workxo/dashboard"
+                    }
+                },
+                {
+                    "name": "Workxo Calendar",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/workxo/calender"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Guest Management",
+            "item": [
+                {
+                    "name": "Search Guests",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/guests/search/{{search}}"
+                    }
+                },
+                {
+                    "name": "On-Site Guests",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/workxo/guests/on-site"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Invitation Management",
+            "item": [
+                {
+                    "name": "Create Invitation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"guest_name\": \"John Doe\",\n  \"guest_email\": \"john@example.com\",\n  \"visit_date\": \"2026-01-25\",\n  \"host_id\": 1\n}"
+                        },
+                        "url": "{{base_url}}/invitations"
+                    }
+                },
+                {
+                    "name": "Get User Invitations",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/workxo/invitations/{{userId}}"
+                    }
+                },
+                {
+                    "name": "Get Invitation Details",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/workxo/invitations/{{invitationId}}/show"
+                    }
+                },
+                {
+                    "name": "Cancel Invitation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"invitation_id\": 1,\n  \"reason\": \"Visitor unavailable\"\n}"
+                        },
+                        "url": "{{base_url}}/invitations/cancel"
+                    }
+                }
+            ]
+        }
+    ]
+}

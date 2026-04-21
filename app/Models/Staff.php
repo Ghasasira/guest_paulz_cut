@@ -59,6 +59,13 @@ class Staff extends Authenticatable implements JWTSubject
         'remember_token',
         'two_factor_recovery_codes',
         'two_factor_secret',
+        "group_id",
+        // "accountStatus",
+        "address",
+        "primaryTelephone",
+        "secondaryTelephone",
+        "secondaryEmail",
+        "DOB",
     ];
 
     /**
@@ -126,6 +133,11 @@ class Staff extends Authenticatable implements JWTSubject
         return $this->hasMany(Guest::class, 'checked_in_by');
     }
 
+    public function staffName()
+    {
+        return $this->firstName . ' ' . $this->lastName;
+    }
+
     public function canApproveInvitations()
     {
         return strtolower($this->job->job_name) === 'wxo';
@@ -133,11 +145,11 @@ class Staff extends Authenticatable implements JWTSubject
 
     public function canInviteGuests()
     {
-        return strtolower($this->job->job_name) === 'wxo';
+        return strtolower($this->accountStatus) === 'active';
     }
 
     public function canCheckInGuests()
     {
-        return in_array(strtolower($this->job->job_name), ['wxo']);
+        return in_array(strtolower($this->accountStatus), ['active']);
     }
 }

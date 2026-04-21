@@ -228,7 +228,7 @@ const debouncedSearch = useCallback(
               value={data.visit_purpose}
               onChange={(e) => setData("visit_purpose", e.target.value)}
               required
-              className="border-slate-600 text-white placeholder:text-slate-500 min-h-24 resize-none focus:border-blue-500 transition-colors"
+              className="border-slate-600 text-white placeholder:text-grey-100 min-h-24 resize-none focus:border-blue-500 transition-colors"
               disabled={processing}
             />
             {errors.visit_purpose && <p className="text-sm text-red-600 mt-2">{errors.visit_purpose}</p>}

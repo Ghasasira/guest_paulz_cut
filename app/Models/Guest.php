@@ -12,6 +12,11 @@ class Guest extends Model
         'company',
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at'
+    ];
+
 
     public function visitations()
     {

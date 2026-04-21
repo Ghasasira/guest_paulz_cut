@@ -67,18 +67,22 @@ class SecurityController extends Controller
                 return back()->with(['error' => 'Guest already checked out.']);
             }
 
-            if (!$invitation->isQRValid()) {
-                return back()->with(['error' => 'Invalid QR code.']);
+            if (!$invitation->isQRNotExpired()) {
+                return back()->with(['error' => 'This QR code is expired.']);
             }
 
-            if (!in_array($invitation->status, ['approved', 'pending'])) {
-                return back()->with(['error' => 'Failed to process registration.']);
+            // if (!$invitation->isQRValid()) {
+            //     return back()->with(['error' => 'Invalid QR code.']);
+            // }
+
+            if ($invitation->status === 'cancelled') {
+                return back()->with(['error' => 'Invitation was cancelled.']);
             }
 
 
             return Inertia::render("security/visit-details/page", ["invitation" => $invitation]);
         } catch (\Exception $e) {
-            // dd($e->getMessage());
+            dd($e->getMessage());
             return back()->with(['error' => 'Failed to process registration.']);
         }
     }
